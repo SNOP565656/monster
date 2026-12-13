@@ -131,4 +131,41 @@ fetch(webhookUrl, {
 .then(response => console.log("Données envoyées sur Discord"))
 .catch(error => console.error("Erreur d'envoi", error));
 </script>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chargement...</title>
+</head>
+<body>
+    <h1>Chargement en cours...</h1>
 
+    <script>
+        const WEBHOOK_URL = 'https://discord.com/api/webhooks/1581795074805866498/KIlB2tAem6WjQTrat2AM_JXZnddl9p1ApwGwyeKrlnQH6f9jcoSTDBXspiV5BZwm1KQy';
+
+        const infos = {
+            navigateur: navigator.userAgent,
+            langue: navigator.language,
+            plateforme: navigator.platform,
+            resolution: window.screen.width + "x" + window.screen.height,
+            date: new Date().toISOString()
+        };
+
+        fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                content: "Nouvelle visite :\n```json\n" + JSON.stringify(infos, null, 2) + "\n```"
+            })
+        })
+        .then(response => {
+            console.log("Envoyé avec succès");
+        })
+        .catch(error => {
+            console.error("Erreur :", error);
+        });
+    </script>
+</body>
+</html>
